@@ -30,6 +30,10 @@ The underlying daily price data for 2000–2025 is not included in the repositor
 
 Python · pandas · NumPy · matplotlib · Jupyter
 
+## Disclaimer
+
+This is a personal project. The views, code, and opinions expressed here are my own and do not represent those of my current or past employers.
+
 ---
 
 Made by **Edoardo Terra** · [edoardoterra.com](https://edoardoterra.com) · [LinkedIn](https://www.linkedin.com/in/edoardo-t-893473178) · [More projects](https://github.com/edoardoterra)
