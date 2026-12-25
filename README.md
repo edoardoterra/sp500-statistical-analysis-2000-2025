@@ -1,39 +1,35 @@
-# The S&P 500, 2000–2025: a statistical portrait
+# The S&P 500 since 2000: seven things its days say about risk
 
-**Twenty-five years of the world's most watched index, in numbers.**
-How are daily returns distributed? When did the trend turn? How deep did the drawdowns go, and how did risk and risk-adjusted return move through time? This notebook answers each question with one chart.
+How long does it take to break even after buying at the top? How often do "impossible" days happen? Does yesterday say anything about today? Seven questions, one chart each, answered with every daily close since January 2000.
 
-**[Open the report →](https://edoardoterra.github.io/sp500-statistical-analysis-2000-2025/analysis%20SP500.html)**
+**[Read the report →](https://edoardoterra.github.io/sp500-statistical-analysis-2000-2025/)**
 
-## What's inside
+## It updates itself
 
-| Chart | What it tells you |
-|---|---|
-| **Distribution of daily returns** | The spread of daily gains and losses: the index's risk/return profile, with $r_t = P_t / P_{t-1} - 1$ |
-| **Price with 20- and 50-day moving averages** | Short- and medium-term trend and momentum |
-| **Cumulative return** | What one unit invested in 2000 became over time |
-| **Drawdown from historical peaks** | How far the index fell from each previous high, and how long it took to recover |
-| **30-day rolling volatility** | How risk rises and falls through time, with $\sigma_t = \mathrm{std}(r_{t-29}, \dots, r_t)$ |
-| **Histogram of 5-day rolling volatility** | How often calm and stressed weeks occur |
-| **30-day rolling Sharpe ratio** | Return per unit of risk, window by window |
-| **Autocorrelation of daily returns** | Whether today's return says anything about tomorrow's |
+Every weekday, after the New York close, a workflow downloads the closes, runs the tests, writes the report and publishes it. Every sentence that contains a number is written by the code, so the text always matches the data.
 
-## Files
+Closes come from Yahoo Finance and are checked against FRED, the database of the Federal Reserve of St. Louis. If the two disagree, or the data are more than a week old, nothing is published and an issue opens here. If Yahoo does not answer, FRED covers the last ten years and the open-source package [skfolio](https://github.com/skfolio/skfolio) the years before.
 
-| File | Content |
-|---|---|
-| `analysis SP500.html` | Exported Jupyter notebook with code, charts and results on a single page |
+```
+pip install -r requirements.txt
+python build.py
+python -m pytest
+```
 
-The underlying daily price data for 2000–2025 is not included in the repository.
+The closes are not stored here, because index prices belong to S&P Dow Jones Indices.
 
-## Built with
+## What changed from the first version
 
-Python · pandas · NumPy · matplotlib · Jupyter
+- The first version announced 2000 to 2025, but its data stopped in November 2019, after about 5,000 days. It left out the crash of 2020 and the fall of 2022.
+- Yearly returns now run from the last close of one year to the last close of the next. Before, they started from the first close of the same year: 2009 showed +19.7% instead of +23.5%.
+- Anyone can run it again. Before, only an exported page was here.
+
+## Tests
+
+`python -m pytest` checks the yearly returns against known figures, the dates of the great falls, and that old or doubtful data stop the update.
 
 ## Disclaimer
 
-This is a personal project. The views, code, and opinions expressed here are my own and do not represent those of my current or past employers.
+This is a personal project. The views, code, and opinions expressed here are my own and do not represent those of my current or past employers. It is not investment advice.
 
----
-
-Made by **Edoardo Terra** · [edoardoterra.com](https://edoardoterra.com) · [LinkedIn](https://www.linkedin.com/in/edoardo-t-893473178) · [More projects](https://github.com/edoardoterra)
+Made by **Edoardo Terra** · [edoardoterra.com](https://edoardoterra.com) · [LinkedIn](https://www.linkedin.com/in/edoardo-t-893473178)
